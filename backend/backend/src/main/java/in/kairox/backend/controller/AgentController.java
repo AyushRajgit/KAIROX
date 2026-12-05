@@ -24,7 +24,7 @@ public class AgentController {
 
     @PostMapping("/chat")
     public ResponseEntity<ChatResponse> ChatRequest(@RequestBody ChatRequest chatRequest) {
-        ChatResponse chatResponse = agentService.ChatRequest(chatRequest);
+        ChatResponse chatResponse = agentService.Interact_NVIDIA_LLM(chatRequest);
         return ResponseEntity.status(HttpStatus.OK).body(chatResponse);
     }
 }
