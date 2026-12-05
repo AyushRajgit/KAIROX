@@ -6,31 +6,25 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class WeatherResponseDTO {
-    @JsonProperty("current")
-    private CurrentWeather currentWeather;
+    @JsonProperty("name")
+    private String cityName;
 
-    @Getter
-    @Setter
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public class CurrentWeather {
-        @JsonProperty("temperature_2m")
-        private double temperature;
-        @JsonProperty("relative_humidity_2m")
-        private double humidity;
-        @JsonProperty("apparent_temperature")
-        private double feelsLike;
-        @JsonProperty("is_day")
-        private int isDay;
-        private double precipitation;
-        @JsonProperty("weather_code")
-        private int weatherCode;
-        @JsonProperty("wind_speed_10m")
-        private  double windSpeed;
-    }
+    @JsonProperty("main")
+    private Weather_MainDTO mainWeather;
+
+    @JsonProperty("weather")
+    List<WeatherInfoDTO> weather;
+
+    @JsonProperty("wind")
+    private Weather_WindInfoDTO wind;
+
+    @JsonProperty("sys")
+    private Weather_CountryInfo countryInfo;
 }

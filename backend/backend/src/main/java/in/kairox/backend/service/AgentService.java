@@ -9,13 +9,17 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
 @Service
 public class AgentService {
 
+    private final CalculatorTool calculatorTool;
+    private final WeatherTool weatherTool;
     private final ChatClient chatClient;
 
     private final List<Message> HISTORY;
@@ -29,9 +33,13 @@ public class AgentService {
             Do not invent the solution by your own.
             """;
 
-    public AgentService(ChatClient.Builder chatClient, List<Message> HISTORY) {
+    @Autowired
+    public AgentService(ChatClient.Builder chatClient, List<Message> HISTORY, CalculatorTool calculatorTool, WeatherTool weatherTool) {
         this.chatClient = chatClient.build();
         this.HISTORY = HISTORY;
+        this.calculatorTool = calculatorTool;
+        this.weatherTool = weatherTool;
+
         HISTORY.add(new SystemMessage(SYSTEM_PROMPT));
     }
 
@@ -41,7 +49,7 @@ public class AgentService {
         ChatResponse LLM_Response = chatClient
                 .prompt()
                 .messages(HISTORY)
-                .tools(new CalculatorTool(), new WeatherTool())
+                .tools(calculatorTool, weatherTool)
                 .call()
                 .entity(ChatResponse.class);
 
