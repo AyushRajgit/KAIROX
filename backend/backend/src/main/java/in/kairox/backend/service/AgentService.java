@@ -3,6 +3,7 @@ package in.kairox.backend.service;
 import in.kairox.backend.dto.request.ChatRequest;
 import in.kairox.backend.dto.response.ChatResponse;
 import in.kairox.backend.tools.calculation_tools.CalculatorTool;
+import in.kairox.backend.tools.information_tools.WeatherTool;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
@@ -22,7 +23,7 @@ public class AgentService {
             """
             You are an AI ChatBot, made to respond the user query.
             
-            You are currently provided CalculatorTool to perform mathematical operation.
+            You are currently provided CalculatorTool, WeatherTool to perform the task.
             You must smartly select which tool to user whenever required.
             You can use multiple tools in order to resolve a query and respond.
             Do not invent the solution by your own.
@@ -40,7 +41,7 @@ public class AgentService {
         ChatResponse LLM_Response = chatClient
                 .prompt()
                 .messages(HISTORY)
-                .tools(new CalculatorTool())
+                .tools(new CalculatorTool(), new WeatherTool())
                 .call()
                 .entity(ChatResponse.class);
 
