@@ -11,12 +11,11 @@ import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestClient;
 
 import java.util.List;
 
 @Service
-public class AgentService {
+public class Agent_InteractionService {
 
     private final CalculatorTool calculatorTool;
     private final WeatherTool weatherTool;
@@ -34,7 +33,7 @@ public class AgentService {
             """;
 
     @Autowired
-    public AgentService(ChatClient.Builder chatClient, List<Message> HISTORY, CalculatorTool calculatorTool, WeatherTool weatherTool) {
+    public Agent_InteractionService(ChatClient.Builder chatClient, List<Message> HISTORY, CalculatorTool calculatorTool, WeatherTool weatherTool) {
         this.chatClient = chatClient.build();
         this.HISTORY = HISTORY;
         this.calculatorTool = calculatorTool;
