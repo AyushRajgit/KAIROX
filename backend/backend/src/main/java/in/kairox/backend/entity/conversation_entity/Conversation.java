@@ -22,7 +22,7 @@ public class Conversation {
     @NotBlank
     private String email;
 
-    @OneToMany(mappedBy = "conversation")
+    @OneToMany(mappedBy = "conversation", fetch = FetchType.LAZY)
     private List<ChatMessage> chatMessages;
 
     private LocalDateTime createdAt;
