@@ -1,8 +1,10 @@
 package in.kairox.backend.controller;
 
 import in.kairox.backend.dto.request.ChatRequest;
+import in.kairox.backend.dto.response.ChatMessageResponseDTO;
 import in.kairox.backend.dto.response.ChatResponse;
 import in.kairox.backend.dto.response.ConversationResponseDTO;
+import in.kairox.backend.service.Agent_ChatMessageService;
 import in.kairox.backend.service.Agent_ConversationService;
 import in.kairox.backend.service.Agent_InteractionService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,11 +20,13 @@ public class AgentController {
 
     private final Agent_InteractionService agentService;
     private final Agent_ConversationService agentConversationService;
+    private final Agent_ChatMessageService agentChatMessageService;
 
     @Autowired
-    public AgentController(Agent_InteractionService agentService, Agent_ConversationService agentConversationService) {
+    public AgentController(Agent_InteractionService agentService, Agent_ConversationService agentConversationService, Agent_ChatMessageService agentChatMessageService) {
         this.agentService = agentService;
         this.agentConversationService = agentConversationService;
+        this.agentChatMessageService = agentChatMessageService;
     }
 
     @PostMapping("/chat")
@@ -31,16 +35,16 @@ public class AgentController {
         return ResponseEntity.status(HttpStatus.OK).body(chatResponse);
     }
 
-    @GetMapping("/AllConversation")
-    public ResponseEntity<List<ConversationResponseDTO>> fetchConversation(String email) {
+    @GetMapping("/Conversations/{email}")
+    public ResponseEntity<List<ConversationResponseDTO>> fetchAllConversation(@PathVariable String email) {
         List<ConversationResponseDTO> conversationResponseDTO = agentConversationService.fetchAllConversation(email);
         return ResponseEntity.status(HttpStatus.OK).body(conversationResponseDTO);
     }
 
-    @GetMapping("/ConversationById")
-    public ResponseEntity<ConversationResponseDTO> fetchConversationById(Long id) {
-        ConversationResponseDTO conversationResponseDTO = agentConversationService.fetchConversationById(id);
-        return ResponseEntity.status(HttpStatus.OK).body(conversationResponseDTO);
+    @GetMapping("/Conversations/message/{id}")
+    public ResponseEntity<List<ChatMessageResponseDTO>> fetchMessagesById(@PathVariable Long id) {
+       List<ChatMessageResponseDTO> chatMessageResponseDTOs  = agentChatMessageService.fetchMessageByConversationId(id);
+        return ResponseEntity.status(HttpStatus.OK).body(chatMessageResponseDTOs);
     }
 
 }

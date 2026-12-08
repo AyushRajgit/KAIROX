@@ -20,20 +20,24 @@ public class ConversationMapper {
 
     public ConversationResponseDTO mapToConversationResponseDTO(Conversation conversation){
         ConversationResponseDTO conversationResponseDTO = new ConversationResponseDTO(
-                    mapToChatMessageResponseDTO(conversation.getChatMessages())
+                conversation.getId(),
+                mapToChatMessageResponseList(conversation.getChatMessages())
         );
 
         return conversationResponseDTO;
     }
 
-    public List<ChatMessageResponseDTO> mapToChatMessageResponseDTO(List<ChatMessage> chatMessage){
+    public List<ChatMessageResponseDTO> mapToChatMessageResponseList(List<ChatMessage> chatMessage){
         List<ChatMessageResponseDTO> responseDTOS = new ArrayList<>();
         for (ChatMessage message : chatMessage){
-            responseDTOS.add(new ChatMessageResponseDTO(
-                    message.getContent())
-            );
+            responseDTOS.add(mapToChatMessageResponseDTO(message));
         }
 
         return responseDTOS;
+    }
+
+    public ChatMessageResponseDTO mapToChatMessageResponseDTO(ChatMessage chatMessage){
+        ChatMessageResponseDTO chatMessageResponseDTO = new ChatMessageResponseDTO(chatMessage.getRole(), chatMessage.getContent());
+        return chatMessageResponseDTO;
     }
 }

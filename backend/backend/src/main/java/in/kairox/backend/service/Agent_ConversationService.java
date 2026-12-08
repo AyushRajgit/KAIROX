@@ -8,7 +8,6 @@ import in.kairox.backend.repository.ConversationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -16,24 +15,22 @@ import java.util.Optional;
 public class Agent_ConversationService {
 
     private ConversationRepository conversationRepository;
-    private ChatMessageRepository chatMessageRepository;
     private ConversationMapper conversationMapper;
 
     @Autowired
-    public Agent_ConversationService(ConversationRepository conversationRepository, ChatMessageRepository chatMessageRepository, ConversationMapper conversationMapper) {
+    public Agent_ConversationService(ConversationRepository conversationRepository) {
         this.conversationRepository = conversationRepository;
-        this.chatMessageRepository = chatMessageRepository;
-        this.conversationMapper = conversationMapper;
+        this.conversationMapper = new ConversationMapper();
     }
 
     public ConversationResponseDTO saveConversation(Conversation conversation) {
-        Optional<Conversation> currentConversation = conversationRepository.save(conversation);
+        Conversation currentConversation = conversationRepository.save(conversation);
 
-        if (!currentConversation.isPresent()) {
+        if (currentConversation == null) {
             throw new RuntimeException("Unable to save conversation");
         }
 
-        ConversationResponseDTO conversationResponseDTO = conversationMapper.mapToConversationResponseDTO(currentConversation.get());
+        ConversationResponseDTO conversationResponseDTO = conversationMapper.mapToConversationResponseDTO(currentConversation);
         return conversationResponseDTO;
     }
 
@@ -49,14 +46,4 @@ public class Agent_ConversationService {
         return conversationResponseDTO;
     }
 
-    public ConversationResponseDTO fetchConversationById(Long id) {
-        Optional<Conversation> conversation = conversationRepository.findById(id);
-
-        if (!conversation.isPresent()) {
-            throw new RuntimeException("Conversation not found for id : " + id);
-        }
-
-        ConversationResponseDTO conversationResponseDTO = conversationMapper.mapToConversationResponseDTO(conversation.get());
-        return conversationResponseDTO;
-    }
 }

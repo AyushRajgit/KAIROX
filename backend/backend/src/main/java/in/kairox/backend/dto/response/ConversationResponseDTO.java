@@ -12,5 +12,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ConversationResponseDTO {
+    private Long id;
     private List<ChatMessageResponseDTO> chatMessages;
 }

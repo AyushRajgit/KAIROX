@@ -1,5 +1,6 @@
 package in.kairox.backend.entity.conversation_entity;
 
+import in.kairox.backend.enums.Role;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,12 +18,15 @@ public class ChatMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @ManyToOne
-    @JoinColumn(name = "id", nullable = false)
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "conversation_id", nullable = false)
     private Conversation conversation;
 
     @Column(columnDefinition = "TEXT", nullable = false)
     private String content;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     private LocalDateTime createdAt;
 
@@ -37,5 +41,11 @@ public class ChatMessage {
     @PreUpdate
     public void onUpdate() {
         this.updatedAt = LocalDateTime.now();
+    }
+
+    public ChatMessage(Conversation conversation, String content, Role role) {
+        this.conversation = conversation;
+        this.content = content;
+        this.role = role;
     }
 }
