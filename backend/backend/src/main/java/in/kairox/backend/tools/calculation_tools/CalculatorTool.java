@@ -12,7 +12,7 @@ public class CalculatorTool {
                             @ToolParam(description = "Second numerical operand") double value2,
                             @ToolParam(description = "Mathematical operation : ADDITION, SUBTRACTION, MULTIPLICATION, DIVISION, MODULUS") String operation) {
         operation = operation.toUpperCase();
-        System.out.println("Calculator tool is used!! : " + operation);
+        System.out.println("KAIROX : using the calculator tool : " + operation);
 
         switch (operation) {
             case "ADD", "ADDITION", "+" -> {

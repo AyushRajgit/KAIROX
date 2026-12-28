@@ -11,7 +11,7 @@ import org.springframework.web.client.RestClient;
 @Component
 public class WeatherTool {
 
-    private RestClient restClient;
+    private RestClient weatherRestClient;
 
     @Value("${weather.api.key}")
     private String WEATHER_API_KEY;
@@ -21,14 +21,14 @@ public class WeatherTool {
 
     @Autowired
     public WeatherTool(RestClient.Builder restClient) {
-        this.restClient = restClient.build();
+        this.weatherRestClient = restClient.build();
     }
 
     @Tool(description = "This method helps to find the weather information for the given city.")
     public WeatherResponseDTO fetchWeatherInfo(@ToolParam(description = "City name whose weather information need to be found") String city) {
-        System.out.println("WeatherTool is used : fetchWeatherInfo");
+        System.out.println("KAIROX : using the weather tool");
 
-        WeatherResponseDTO weatherResponseDTO = restClient.get()
+        WeatherResponseDTO weatherResponseDTO = weatherRestClient.get()
                 .uri(WEATHER_FORECAST_URL
                         + "?q=" + city
                         + "&appid=" + WEATHER_API_KEY
