@@ -31,7 +31,7 @@ The frontend uses the routes defined by the existing `AgentController`.
 | Conversations | `GET /Kairox/chatAPI/Conversations/{email}` |
 | Messages | `GET /Kairox/chatAPI/Conversations/message/{id}` |
 
-Request and response mappings are in `frontend/src/services/contracts.js`. Chat sends `id`, `email`, and `message` and reads `id` and `llm_response`. History reads the existing conversation and message DTOs.
+Request and response mappings are in `kairox-frontend`. Chat sends `id`, `email`, and `message` and reads `id` and `llm_response`. History reads the existing conversation and message DTOs.
 
 ## Workspace behavior
 
@@ -44,10 +44,10 @@ Request and response mappings are in `frontend/src/services/contracts.js`. Chat 
 
 ## Extension points
 
-`frontend/src/services/extensions.js` contains optional adapters for document upload and listing, knowledge collections and search, and activity events. They are intentionally unconfigured. Implement them against documented backend contracts and return normalized frontend data.
+`kairox-frontend` contains optional adapters for document upload and listing, knowledge collections and search, and activity events. They are intentionally unconfigured. Implement them against documented backend contracts and return normalized frontend data.
 
 The document upload adapter returns metadata with an optional `status`. Document lists return items with `id`, `name`, and optional `status`. Collections use `id`, `name`, and optional `status`. Knowledge search returns `content` and optional `sources` with `title`, `kind`, `page`, and `excerpt`. Activity callbacks receive actual events with `toolName`, `status`, and optional `result`.
 
-Use `mapExtendedResult` to translate documented response types into the internal view model in `frontend/src/lib/results.js`. The result views cover chat, website source, document analysis, retrieval, code execution, and tool results. These internal types do not imply that the current backend exposes those response types.
+Use `mapExtendedResult` to translate documented response types into the internal view model in `kairox-frontend`. The result views cover chat, website source, document analysis, retrieval, code execution, and tool results. These internal types do not imply that the current backend exposes those response types.
 
 Streaming, live website preview, internal knowledge, and document indexing require additional backend contracts. Email and MCP integrations remain planned. The existing backend has not been replaced or modified.

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronRight, Menu } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { ProfileDialog } from './components/Dialog';
@@ -14,6 +14,7 @@ const labels = { workspace: 'Agent workspace', projects: 'Projects', code: 'Code
 
 export default function App() {
   const ws = useWorkspace();
+  const reduced = useReducedMotion();
   const [page, setPage] = useState('workspace');
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -37,8 +38,8 @@ export default function App() {
         <span>Workspace</span><ChevronRight size={15}/><strong>{labels[page]}</strong></div>
       <span className={`connection ${ws.connection}`}><i/>{connection}</span>
     </header>
-    <AnimatePresence mode="wait" initial={false}><motion.div key={page} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }} transition={{ duration: .13 }}>
+    <AnimatePresence mode="wait" initial={false}><motion.div key={page} initial={reduced ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .16 }}>
       <Suspense fallback={<div className="page loading-line">Loading workspace…</div>}>
         {page === 'workspace' && <Workspace ws={ws} onSend={send} onOpenCode={openCode} onOpenWebsite={openWebsite}/>}
         {page === 'projects' && <ProjectsPage ws={ws} navigate={setPage}/>}

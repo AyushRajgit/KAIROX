@@ -16,8 +16,9 @@ loader.config({ monaco });
 function defineTheme(instance) {
   instance.editor.defineTheme('kairox', {
     base: 'vs-dark', inherit: true, rules: [],
-    colors: { 'editor.background': '#0b1423', 'editor.lineHighlightBackground': '#111f34',
-      'editorLineNumber.foreground': '#61748e', 'editorCursor.foreground': '#70adff' },
+    colors: { 'editor.background': '#10141a', 'editor.lineHighlightBackground': '#1b222c',
+      'editorLineNumber.foreground': '#728095', 'editorCursor.foreground': '#81b8ff',
+      'editor.selectionBackground': '#294666' },
   });
 }
 export function CodeEditor({ value, onChange, language = 'java' }) {

@@ -5,6 +5,7 @@ import { WelcomeArt } from '../components/WelcomeArt';
 import { Composer } from '../components/Composer';
 import { TaskResult } from '../components/Results';
 import { ActivityPanel } from '../components/ActivityPanel';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const prompts = [
   [Calculator, 'Calculate something', 'Solve a calculation', 'Calculate (125 * 48) + 360.'],
@@ -14,13 +15,14 @@ const prompts = [
 ];
 export function Workspace({ ws, onSend, onOpenCode, onOpenWebsite }) {
   const bottom = useRef(null);
-  useEffect(() => { if (ws.messages.length) bottom.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [ws.messages, ws.busy]);
+  const reduced = useReducedMotion();
+  useEffect(() => { if (ws.messages.length) bottom.current?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'instant' : 'smooth' }); }, [ws.messages, ws.busy, reduced]);
   const conversation = ws.messages.length > 0 || ws.loading;
   return <div className="page">
     <div className="page-title"><div className="eyebrow"><i/>CONTROL CENTER</div><h1>Agent workspace</h1><p>Intelligence That Takes Action.</p></div>
     <div className="workspace-grid"><main className="workspace-content">
       {!conversation ? <>
-        <section className="welcome panel"><WelcomeArt/><div className="welcome-text"><div className="eyebrow center"><i/>KAIROX AGENT</div>
+        <section className="welcome panel"><WelcomeArt active={ws.busy}/><div className="welcome-text"><div className="eyebrow center"><i/>KAIROX AGENT</div>
           <h2>What can I help you with?</h2><p>Delegate a task, explore an idea, or start a conversation.</p></div></section>
       </> : <section className="conversation panel">
         <div className="conversation-head"><h2>Conversation</h2>{ws.id != null && <select aria-label="Assign conversation to project"
@@ -37,8 +39,10 @@ export function Workspace({ ws, onSend, onOpenCode, onOpenWebsite }) {
       </section>}
       <div className="compose-wrap"><Composer ws={ws} onSend={onSend}/></div>
       {!conversation && <section className="suggestions"><div className="section-label">Explore a task</div>
-        <div className="prompt-grid">{prompts.map(([Icon, title, description, prompt]) => <button className="prompt-card" key={title} onClick={() => ws.setDraft(prompt)}>
-          <span className="prompt-icon"><Icon size={19}/></span><span><strong>{title}</strong><small>{description}</small></span></button>)}</div></section>}
-    </main><ActivityPanel activity={ws.activity}/></div>
+        <div className="prompt-grid">{prompts.map(([Icon, title, description, prompt]) => <motion.button className="prompt-card" key={title}
+          whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: .99 }}
+          transition={{ duration: .18 }} onClick={() => ws.setDraft(prompt)}>
+          <span className="prompt-icon"><Icon size={19}/></span><span><strong>{title}</strong><small>{description}</small></span></motion.button>)}</div></section>}
+    </main><ActivityPanel activity={ws.activity} busy={ws.busy}/></div>
   </div>;
 }
