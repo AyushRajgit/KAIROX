@@ -4,7 +4,7 @@ import in.kairox.backend.dto.request.ChatRequest;
 import in.kairox.backend.dto.response.ChatResponse;
 import in.kairox.backend.entity.conversation_entity.ChatMessage;
 import in.kairox.backend.entity.conversation_entity.Conversation;
-import in.kairox.backend.enums.Role;
+import in.kairox.backend.enums.ConversationRole;
 import in.kairox.backend.repository.ChatMessageRepository;
 import in.kairox.backend.repository.ConversationRepository;
 import in.kairox.backend.tools.calculation_tools.CalculatorTool;
@@ -135,15 +135,15 @@ using the available tools appropriately.
 
         List<ChatMessage> messages = chatMessageRepository.findAllByIdOrderByCreatedAtAsc(chatRequest.getId());
         for (ChatMessage chatMessage : messages) {
-            if (chatMessage.getRole() == Role.USER) {
+            if (chatMessage.getRole() == ConversationRole.USER) {
                 HISTORY.add(new UserMessage(chatMessage.getContent()));
-            } else if (chatMessage.getRole() == Role.ASSISTANT) {
+            } else if (chatMessage.getRole() == ConversationRole.ASSISTANT) {
                 HISTORY.add(new AssistantMessage(chatMessage.getContent()));
             }
         }
 
         HISTORY.add(new UserMessage(chatRequest.getMessage()));
-        messages.add(new ChatMessage(conversation, chatRequest.getMessage(), Role.USER));
+        messages.add(new ChatMessage(conversation, chatRequest.getMessage(), ConversationRole.USER));
 
         ChatResponse llm_response = chatClient
                 .prompt()
@@ -154,7 +154,7 @@ using the available tools appropriately.
 
         if (llm_response != null) {
             HISTORY.add(new AssistantMessage(llm_response.getLlm_response()));
-            messages.add(new ChatMessage(conversation, llm_response.getLlm_response(), Role.ASSISTANT));
+            messages.add(new ChatMessage(conversation, llm_response.getLlm_response(), ConversationRole.ASSISTANT));
         }
 
         conversation.setUpdatedAt(LocalDateTime.now());

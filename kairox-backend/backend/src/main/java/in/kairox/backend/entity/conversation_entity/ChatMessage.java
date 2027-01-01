@@ -1,6 +1,6 @@
 package in.kairox.backend.entity.conversation_entity;
 
-import in.kairox.backend.enums.Role;
+import in.kairox.backend.enums.ConversationRole;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -26,7 +26,7 @@ public class ChatMessage {
     private String content;
 
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private ConversationRole role;
 
     private LocalDateTime createdAt;
 
@@ -43,7 +43,7 @@ public class ChatMessage {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public ChatMessage(Conversation conversation, String content, Role role) {
+    public ChatMessage(Conversation conversation, String content, ConversationRole role) {
         this.conversation = conversation;
         this.content = content;
         this.role = role;

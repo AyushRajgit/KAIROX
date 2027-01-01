@@ -5,9 +5,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.util.concurrent.CountDownLatch;
 
+@EnableScheduling
 @Configuration
 public class WebSocketClientConfig {
 
@@ -20,10 +22,6 @@ public class WebSocketClientConfig {
 
     @Bean
     public ApplicationRunner connectToBackend() {
-        return args -> {
-            agentWebSocketClient.connect();
-
-            new CountDownLatch(1).await();
-        };
+        return args -> agentWebSocketClient.keepAlive();
     }
 }

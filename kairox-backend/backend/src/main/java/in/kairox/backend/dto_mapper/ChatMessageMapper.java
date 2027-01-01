@@ -2,7 +2,6 @@ package in.kairox.backend.dto_mapper;
 
 import in.kairox.backend.dto.response.ChatMessageResponseDTO;
 import in.kairox.backend.entity.conversation_entity.ChatMessage;
-import in.kairox.backend.enums.Role;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -34,6 +34,13 @@ public class ConnectionManager {
         }
     }
 
+    public void clearSession(WebSocketSession closedSession) {
+        if (session != null && session.getId().equals(closedSession.getId())) {
+            session = null;
+            log.warn("WebSocket session has been closed.");
+        }
+    }
+
     public void disconnect() {
         if (isConnected()) {
             try {
