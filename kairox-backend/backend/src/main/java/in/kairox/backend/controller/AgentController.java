@@ -7,9 +7,11 @@ import in.kairox.backend.dto.response.ConversationResponseDTO;
 import in.kairox.backend.service.Agent_ChatMessageService;
 import in.kairox.backend.service.Agent_ConversationService;
 import in.kairox.backend.service.Agent_InteractionService;
+import org.apache.tomcat.util.http.parser.Authorization;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,14 +32,14 @@ public class AgentController {
     }
 
     @PostMapping("/chat")
-    public ResponseEntity<ChatResponse> ChatRequest(@RequestBody ChatRequest chatRequest) {
-        ChatResponse chatResponse = agentService.Interact_NVIDIA_LLM(chatRequest);
+    public ResponseEntity<ChatResponse> ChatRequest(@RequestBody ChatRequest chatRequest, Authentication authentication) {
+        ChatResponse chatResponse = agentService.Interact_NVIDIA_LLM(chatRequest, authentication);
         return ResponseEntity.status(HttpStatus.OK).body(chatResponse);
     }
 
-    @GetMapping("/Conversations/{email}")
-    public ResponseEntity<List<ConversationResponseDTO>> fetchAllConversation(@PathVariable String email) {
-        List<ConversationResponseDTO> conversationResponseDTO = agentConversationService.fetchAllConversation(email);
+    @GetMapping("/Conversations")
+    public ResponseEntity<List<ConversationResponseDTO>> fetchAllConversation(Authentication authentication) {
+        List<ConversationResponseDTO> conversationResponseDTO = agentConversationService.fetchAllConversation(authentication.getName());
         return ResponseEntity.status(HttpStatus.OK).body(conversationResponseDTO);
     }
 

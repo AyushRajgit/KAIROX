@@ -10,12 +10,14 @@ import in.kairox.backend.repository.ConversationRepository;
 import in.kairox.backend.tools.calculation_tools.CalculatorTool;
 import in.kairox.backend.tools.compiler_tools.CompilerTool;
 import in.kairox.backend.tools.information_tools.WeatherTool;
+import org.apache.tomcat.util.http.parser.Authorization;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -120,9 +122,9 @@ using the available tools appropriately.
         HISTORY.add(new SystemMessage(SYSTEM_PROMPT));
     }
 
-    public ChatResponse Interact_NVIDIA_LLM(ChatRequest chatRequest) {
+    public ChatResponse Interact_NVIDIA_LLM(ChatRequest chatRequest, Authentication authentication) {
         Conversation conversation;
-        String email = normalizeEmail(chatRequest.getEmail());
+        String email = normalizeEmail(authentication.getName());
 
         if (chatRequest.getId() == null) {
             conversation = new Conversation();
