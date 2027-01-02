@@ -1,7 +1,9 @@
 package in.kairox.backend.controller;
 
 import in.kairox.backend.dto.request.RegisterUser;
-import in.kairox.backend.dto.response.AuthResponse;
+import in.kairox.backend.dto.request.UserLogin;
+import in.kairox.backend.dto.response.LoginResponse;
+import in.kairox.backend.dto.response.RegistrationResponse;
 import in.kairox.backend.service.AuthService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/kairox/auth")
+@RequestMapping("/Kairox/auth")
 public class AuthController {
 
     private final AuthService authService;
@@ -24,10 +26,14 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> registerUser(@Valid @RequestBody RegisterUser newUser) throws Exception {
-        AuthResponse authResponse = authService.registerNewUser(newUser);
-        return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
+    public ResponseEntity<RegistrationResponse> registerUser(@Valid @RequestBody RegisterUser newUser) throws Exception {
+        RegistrationResponse registrationResponse = authService.registerNewUser(newUser);
+        return ResponseEntity.status(HttpStatus.CREATED).body(registrationResponse);
     }
 
-
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> loginUser(@Valid @RequestBody UserLogin userLoginDetail) {
+        LoginResponse loginResponse = authService.loginUser(userLoginDetail);
+        return ResponseEntity.status(HttpStatus.OK).body(loginResponse);
+    }
 }
